@@ -1,0 +1,23 @@
+name: Unpack project
+on: push
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack project zip
+        run: |
+          if [ -f content-management-django.zip ]; then
+            unzip -o content-management-django.zip
+            rm content-management-django.zip
+            rm -f .github/workflows/unpack.yml
+            git config user.name "Vinayak M Nair"
+            git config user.email "vinayakmnair285@gmail.com"
+            git add -A
+            git commit -m "Add Content Management System built with Django"
+            git push
+          fi
